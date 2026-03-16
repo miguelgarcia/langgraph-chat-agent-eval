@@ -1,5 +1,8 @@
 # langgraph-chat-agent-eval
 
+Test your LangGraph agents the way users actually use them — across multi-turn
+conversations, with deterministic tool mocks and an LLM judge that scores every step.
+
 A pytest-based evaluation framework for testing LangGraph chat agents end-to-end.
 
 ## Motivation
