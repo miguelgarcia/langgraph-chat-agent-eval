@@ -130,11 +130,11 @@ Runs all steps sequentially. Stops early if a step fails. Saves JSON results to 
 
 ### Evaluator
 
-Uses an LLM (default: `openai/gpt-4o`) with structured output to judge step outcomes.
+Uses any LangChain-compatible chat model with structured output to judge step outcomes. Provider-agnostic — users pass in their own `BaseChatModel` instance.
 
 **Constructor:**
 ```python
-Evaluator(model_name: str = "openai/gpt-4o")
+Evaluator(llm: BaseChatModel)
 ```
 
 **Methods:**
@@ -217,8 +217,7 @@ ToolCallRecord
 | `eval_graph` | session | `CompiledStateGraph` | Compiled graph with `MemorySaver` |
 | `all_tools` | session | `list[BaseTool]` | All tools for mock lookup |
 | `evaluator` | session | `Evaluator` | LLM judge instance |
-| `_clear_tool_cache` | function | — | autouse; clears tool cache between tests |
-| `_require_api_key` | function | — | autouse; skips test if any required API key env var is unset (configured via `REQUIRED_API_KEYS` list in `conftest.py`) |
+| `_clear_tool_cache` | function | — | autouse; no-op by default; override to reset tool state between tests |
 
 ### Test Structure
 
@@ -385,12 +384,12 @@ The framework assumes:
 
 | Parameter | Where | Default | Notes |
 |---|---|---|---|
-| `EVALUATOR_MODEL` | `evaluator.py` constant | `"openai/gpt-4o"` | Model used for LLM judging |
+| `evaluator` fixture | `conftest.py` | — | Must be overridden; construct `Evaluator(llm=YourChatModel(...))` with any LangChain-compatible provider |
 | `max_turns` | `ConversationStep` field | `5` | Per-step turn limit |
 | `OUTPUT_DIR` | shared constant (imported by runner and viewer) | `tests/evaluation/output/` | Where JSON results are saved; overridable via `EVAL_OUTPUT_DIR` env var |
 | `recursion_limit` | `eval_graph` fixture | `50` | LangGraph recursion limit |
 | `scenario_timeout_seconds` | `ConversationRunner` constructor | `None` | Optional wall-clock timeout for the entire scenario; raises `asyncio.TimeoutError` if exceeded |
-| `REQUIRED_API_KEYS` | `conftest.py` constant | `["OPENAI_API_KEY"]` | List of env vars that must be set; tests are skipped if any are missing |
+| `EVAL_OUTPUT_DIR` | environment variable | `tests/evaluation/output/` | Override the output directory for JSON results |
 
 ---
 
