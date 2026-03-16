@@ -123,20 +123,63 @@ async def test_my_scenario(eval_context, eval_graph, evaluator, all_tools):
 
 ### 4. Run
 
+If using plain pip:
 ```bash
 pytest tests/evaluation/ -m evaluation -v
+```
+
+If using uv:
+```bash
+uv run pytest tests/evaluation/ -m evaluation -v
 ```
 
 Results are saved to `tests/evaluation/output/YYYYMMDD_HHMMSS_<scenario>.json`.
 
 ## Viewing results
 
+If using plain pip:
 ```bash
 eval-view                           # shows latest run for each scenario
 eval-view path/to/result.json       # shows a specific file
 ```
 
+If using uv:
+```bash
+uv run eval-view
+uv run eval-view path/to/result.json
+```
+
 The viewer prints a summary panel, a per-step table, and a full conversation replay with tool call details and color-coded scores.
+
+## Running the example
+
+The `examples/` directory contains a working end-to-end example with a simple notes agent (two tools: `search_notes` and `create_note`). It is a good starting point to verify your setup and understand how the framework fits together.
+
+```bash
+git clone https://github.com/your-org/langgraph-chat-agent-eval
+cd langgraph-chat-agent-eval
+uv sync
+```
+
+Set your OpenAI API key (the example uses `ChatOpenAI` — swap in any provider you prefer):
+
+```bash
+export OPENAI_API_KEY=sk-...
+```
+
+Run the evaluation:
+
+```bash
+uv run pytest examples/ -v
+```
+
+View the results:
+
+```bash
+uv run eval-view
+```
+
+See [`examples/README.md`](examples/README.md) for a walkthrough of what each file does.
 
 ## Core concepts
 
