@@ -1,0 +1,165 @@
+{
+  "scenario": {
+    "steps": [
+      {
+        "user_message": "Find my notes about meetings",
+        "expected_tools": [
+          {
+            "name": "search_notes",
+            "required": true,
+            "with_args": {
+              "query": "meetings"
+            }
+          }
+        ],
+        "expected_answer": "Agent shows a list of relevant notes including the 'Meeting Notes' entry"
+      },
+      {
+        "user_message": "Create a note titled 'Follow-up Tasks' with content 'Send recap email'",
+        "expected_tools": [
+          {
+            "name": "create_note",
+            "required": true,
+            "with_args": {
+              "title": "Follow-up Tasks"
+            }
+          },
+          {
+            "name": "search_notes",
+            "required": false,
+            "with_args": null
+          }
+        ],
+        "expected_answer": "Agent confirms the note 'Follow-up Tasks' was created successfully"
+      }
+    ]
+  },
+  "conversation": {
+    "messages": [
+      {
+        "type": "human",
+        "content": "Find my notes about meetings"
+      },
+      {
+        "type": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "search_notes",
+            "args": {
+              "query": "meetings"
+            }
+          }
+        ]
+      },
+      {
+        "type": "tool",
+        "content": "[{\"id\": \"note-1\", \"title\": \"Meeting Notes\", \"content\": \"Q1 planning meeting summary\"}, {\"id\": \"note-2\", \"title\": \"Ideas\", \"content\": \"Product ideas for next quarter\"}]",
+        "name": "search_notes"
+      },
+      {
+        "type": "ai",
+        "content": "I found two notes related to meetings:\n\n1. **Title:** Meeting Notes\n   - **Content:** Q1 planning meeting summary\n\n2. **Title:** Ideas\n   - **Content:** Product ideas for next quarter\n\nIf you need more details or want to do something with these notes, let me know!"
+      },
+      {
+        "type": "human",
+        "content": "Create a note titled 'Follow-up Tasks' with content 'Send recap email'"
+      },
+      {
+        "type": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "create_note",
+            "args": {
+              "title": "Follow-up Tasks",
+              "content": "Send recap email"
+            }
+          }
+        ]
+      },
+      {
+        "type": "tool",
+        "content": "{\"id\": \"note-3\", \"title\": \"Follow-up Tasks\", \"content\": \"Send recap email\"}",
+        "name": "create_note"
+      },
+      {
+        "type": "ai",
+        "content": "The note titled **'Follow-up Tasks'** has been created with the content **'Send recap email'**. If you need anything else, feel free to ask!"
+      }
+    ]
+  },
+  "metrics": {
+    "scenario_name": "search_and_create_notes",
+    "steps": [
+      {
+        "step_index": 0,
+        "step_name": "search_existing_notes",
+        "initial_message": "Find my notes about meetings",
+        "num_turns": 1,
+        "tools_called": [
+          {
+            "name": "search_notes",
+            "args": {
+              "query": "meetings"
+            }
+          }
+        ],
+        "expected_tools": [
+          {
+            "name": "search_notes",
+            "required": true,
+            "with_args": {
+              "query": "meetings"
+            }
+          }
+        ],
+        "tool_recall": 1.0,
+        "response_quality": 0.9,
+        "step_completed": true,
+        "latency_seconds": 7.606561291991966,
+        "num_interrupts": 0
+      },
+      {
+        "step_index": 1,
+        "step_name": "create_new_note",
+        "initial_message": "Create a note titled 'Follow-up Tasks' with content 'Send recap email'",
+        "num_turns": 1,
+        "tools_called": [
+          {
+            "name": "create_note",
+            "args": {
+              "title": "Follow-up Tasks",
+              "content": "Send recap email"
+            }
+          }
+        ],
+        "expected_tools": [
+          {
+            "name": "create_note",
+            "required": true,
+            "with_args": {
+              "title": "Follow-up Tasks"
+            }
+          },
+          {
+            "name": "search_notes",
+            "required": false,
+            "with_args": null
+          }
+        ],
+        "tool_recall": 1.0,
+        "response_quality": 1.0,
+        "step_completed": true,
+        "latency_seconds": 6.451955708005698,
+        "num_interrupts": 0
+      }
+    ],
+    "total_turns": 2,
+    "total_latency_seconds": 14.058516999997664,
+    "avg_latency_seconds": 7.029258499998832,
+    "avg_tool_recall": 1.0,
+    "avg_response_quality": 0.95,
+    "all_steps_completed": true
+  }
+}
